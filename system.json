@@ -1,4 +1,7 @@
 {
+  "url": "https://github.com/GussDoggmanDev/PringleDingle",
+  "manifest": "https://github.com/GussDoggmanDev/PringleDingle/releases/latest/download/system.json",
+  "download": "https://github.com/GussDoggmanDev/PringleDingle/releases/latest/download/warbirds.zip",
   "id": "warbirds",
   "title": "Warbirds Board Edition",
   "description": "<p>Private tabletop edition of Warbirds: pilots, aircraft and dogfighting, with aircraft from the core book and the World War II and Jet Age sourcebooks.</p>",
