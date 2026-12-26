@@ -1,0 +1,19 @@
+{
+  "TYPES": {
+    "Actor": {
+      "pilot": "Pilot",
+      "plane": "Plane",
+      "npc": "NPC",
+      "vehicle": "Vehicle or Target"
+    },
+    "Item": {
+      "armament": "Plane Weapon",
+      "trait": "Plane Trait",
+      "subsystem": "Sub-system",
+      "weapon": "Personal Weapon",
+      "armour": "Personal Armour",
+      "gear": "Gear",
+      "feature": "Advantage or Disadvantage"
+    }
+  }
+}

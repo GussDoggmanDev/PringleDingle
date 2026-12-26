@@ -1,0 +1,9 @@
+<div class="wb-roll">
+  {{#if plane}}<label class="wb-row"><span>Aircraft</span><select name="model"><option value="">Blank aircraft (warbird stats, no parts)</option>{{#each groups}}<optgroup label="{{label}}">{{#each list}}<option value="{{k}}">{{l}}</option>{{/each}}</optgroup>{{/each}}</select></label>
+  <label class="wb-row"><span>Name</span><input type="text" name="name" placeholder="Same as the aircraft"></label>
+  <label class="wb-row"><span>Pilot</span><select name="pilot"><option value="">No pilot yet</option>{{#if enemies}}<optgroup label="Enemy pilots">{{#each enemies}}<option value="{{k}}">{{l}}</option>{{/each}}</optgroup>{{/if}}{{#if pilots}}<optgroup label="Pilots">{{#each pilots}}<option value="{{k}}">{{l}}</option>{{/each}}</optgroup>{{/if}}</select></label>{{/if}}
+  {{#if airship}}<label class="wb-row"><span>Class</span><select name="model">{{#each groups}}<optgroup label="{{label}}">{{#each list}}<option value="{{k}}">{{l}}</option>{{/each}}</optgroup>{{/each}}</select></label>
+  <label class="wb-row"><span>Name</span><input type="text" name="name" placeholder="Same as the class"></label>
+  <label class="wb-row"><span>Side</span><select name="side"><option value="-1">Enemy</option><option value="0">Neutral</option><option value="1">Friendly</option></select></label>
+  {{#if scene}}<label class="wb-row"><span>Place on the map now</span><input type="checkbox" name="place" checked></label>{{/if}}{{/if}}
+</div>

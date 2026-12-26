@@ -1,0 +1,80 @@
+<div class="wb-body">
+  <header class="wb-head">
+    <button type="button" class="wb-portrait" data-action="portrait" title="Change portrait"><img src="{{actor.img}}" alt="{{actor.name}}"></button>
+    <div class="wb-ident">
+      <input class="wb-name" type="text" name="name" value="{{source.name}}" placeholder="Name" aria-label="Name">
+      <div class="wb-sub"><input type="text" name="system.callsign" value="{{source.system.callsign}}" placeholder="Callsign" aria-label="Callsign"><input type="text" name="system.squadron" value="{{source.system.squadron}}" placeholder="Squadron" aria-label="Squadron"><input type="text" name="system.occupation" value="{{source.system.occupation}}" placeholder="Occupation" aria-label="Occupation"></div>
+      <div class="wb-stats">
+        <div class="wb-stat"><h5>Health</h5><b>{{system.health.value}} / {{system.health.max}}</b></div>
+        <div class="wb-stat"><h5>Reserve</h5><b><button type="button" data-action="step" data-path="system.reserve.value" data-delta="-1" aria-label="Spend Reserve">−</button>{{system.reserve.value}} / {{system.reserve.max}}<button type="button" data-action="step" data-path="system.reserve.value" data-delta="1" aria-label="Gain Reserve">+</button></b></div>
+        <div class="wb-stat"><h5>Defence</h5><b>{{system.defence}}</b></div>
+        <div class="wb-stat" title="Against bullets: {{system.resistBullet}}"><h5>Resist</h5><b>{{system.resist}}{{#if (ne system.resist system.resistBullet)}}<small> ({{system.resistBullet}})</small>{{/if}}</b></div>
+        <div class="wb-stat"><h5>SA</h5><b>{{wbSigned system.sa}}</b></div>
+        {{#if useRank}}<label class="wb-stat"><h5>Rank</h5><input type="number" name="system.rank" value="{{source.system.rank}}" min="0" max="6"></label>
+        {{else}}<label class="wb-stat {{#if system.scandal}}wb-hot{{/if}}" title="{{fameRank}}. Next level at {{system.fpNeeded}} FP."><h5>Fame</h5><input type="number" name="system.fame" value="{{source.system.fame}}" min="0" max="6"></label>{{/if}}
+      </div>
+      <div class="wb-condition">{{> "wb.track" boxes=system.track track="health" state=system.stateKey}}<span class="wb-state {{system.stateKey}}">{{system.state}}{{#if system.penalty}} ({{wbSigned system.penalty}}){{/if}}</span><button type="button" class="wb-chip {{#if system.lifeOnLine}}on{{/if}}" data-action="lifeLine" title="+1 to all rolls and Defence, but injuries can be permanent and fatal">Life on the Line</button></div>
+      {{#if sides}}<div class="wb-idrow"><label class="wb-side" title="Sets the colour of the token, and of the planes this pilot flies">Side<select data-side aria-label="Side">{{#each sides}}<option value="{{v}}" {{#if on}}selected{{/if}}>{{l}}</option>{{/each}}</select></label></div>{{/if}}
+    </div>
+  </header>
+  <div class="wb-cols">
+    <section class="wb-left">
+      <div class="wb-trio">{{#each statList}}<div><button type="button" data-action="stat" data-key="{{k}}">{{label}}</button><input type="number" name="system.stats.{{k}}" value="{{v}}" min="-3" max="3" aria-label="{{label}}"></div>{{/each}}</div>
+      <div class="wb-skillhead"><span></span><span>Skill</span><span>Stat</span><span>Lv</span><span>XP</span><span>Total</span></div>
+      <ol class="wb-skills">{{#each skills}}
+        <li class="{{#if level}}has{{/if}}"><i class="fa-solid {{icon}}"></i><button type="button" class="wb-skill" data-action="skill" data-key="{{key}}" title="{{rank}}{{#if knack}}, Knack{{/if}}. Shift: skip the dialog">{{label}}{{#if knack}} <em>K</em>{{/if}}</button>
+        {{#if multi}}<select name="system.{{group}}.{{key}}.stat" aria-label="Stat for {{label}}">{{#each stats}}<option value="{{this}}" {{#if (eq this ../stat)}}selected{{/if}}>{{this}}</option>{{/each}}</select>{{else}}<span class="wb-st">{{stat}}</span>{{/if}}
+        <input type="number" name="system.{{group}}.{{key}}.level" value="{{level}}" min="0" max="6" aria-label="{{label}} level"><span class="wb-xp"><input type="number" name="system.{{group}}.{{key}}.xp" value="{{xp}}" min="0" aria-label="{{label}} XP">{{#if ready}}<button type="button" data-action="raise" data-key="{{key}}" data-group="{{group}}" title="Raise for {{cost}} XP"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}</span><b>{{wbSigned total}}</b></li>{{/each}}
+      </ol>
+    </section>
+    <section class="wb-right">
+      <nav class="wb-tabs tabs" data-group="main">{{#each (wbTabs "gear:Gear" "traits:Traits" "flight:Flight" "hangar:On Hangar" "log:Log" "notes:Notes")}}<a data-action="tab" data-group="main" data-tab="{{k}}" class="{{#if (eq k ../tabs.main)}}active{{/if}}">{{l}}</a>{{/each}}</nav>
+      <div class="wb-scroll">
+        <div class="tab {{#if (eq tabs.main "gear")}}active{{/if}}" data-group="main" data-tab="gear">
+          <h4>Weapons <button type="button" data-action="itemCreate" data-type="weapon" data-name="New weapon" title="Add weapon"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=weapons empty="Drag weapons here from the Equipment compendium."}}</ul>
+          <h4>Armour <button type="button" data-action="itemCreate" data-type="armour" data-name="New armour" title="Add armour"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=armours empty="No armour."}}</ul>
+          <h4>Gear <button type="button" data-action="itemCreate" data-type="gear" data-name="New gear" title="Add gear"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=gear empty="No gear."}}</ul>
+        </div>
+        <div class="tab {{#if (eq tabs.main "traits")}}active{{/if}}" data-group="main" data-tab="traits">
+          <h4>Advantages <button type="button" data-action="itemCreate" data-type="feature" data-kind="advantage" data-name="New advantage" title="Add advantage"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=advantages empty="Drag these from the Advantages compendium."}}</ul>
+          <h4>Disadvantages <button type="button" data-action="itemCreate" data-type="feature" data-kind="disadvantage" data-name="New disadvantage" title="Add disadvantage"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=disadvantages empty="None."}}</ul>
+          <h4>Knacks</h4><div class="wb-knacks">{{#each skills}}{{#if level}}<label><input type="checkbox" name="system.{{group}}.{{key}}.knack" {{#if knack}}checked{{/if}}>{{label}}</label>{{/if}}{{/each}}{{#each flight}}<label><input type="checkbox" name="system.{{group}}.{{key}}.knack" {{#if knack}}checked{{/if}}>{{label}}</label>{{/each}}</div>
+        </div>
+        <div class="tab {{#if (eq tabs.main "flight")}}active{{/if}}" data-group="main" data-tab="flight">
+          <h4>Flight skills</h4>
+          <ol class="wb-skills wb-flight">{{#each flight}}<li class="{{#if level}}has{{/if}}"><i class="fa-solid {{icon}}"></i><button type="button" class="wb-skill" data-action="skill" data-key="{{key}}">{{label}}{{#if knack}} <em>K</em>{{/if}}</button><span class="wb-st">SA</span><input type="number" name="system.{{group}}.{{key}}.level" value="{{level}}" min="0" max="6" aria-label="{{label}} level"><span class="wb-xp"><input type="number" name="system.{{group}}.{{key}}.xp" value="{{xp}}" min="0" aria-label="{{label}} XP">{{#if ready}}<button type="button" data-action="raise" data-key="{{key}}" data-group="{{group}}" title="Raise for {{cost}} XP"><i class="fa-solid fa-arrow-up"></i></button>{{/if}}</span><b>{{wbSigned total}}</b></li>{{/each}}</ol>
+          <h4>Aircraft</h4><ul class="wb-list">{{#each planes}}<li class="wb-item"><span class="wb-thumb"><img src="{{img}}" alt=""></span><div class="wb-item-main"><a data-action="openPlane" data-id="{{id}}">{{name}}</a><small>{{system.state}} · Performance {{system.perf}} · Break {{system.defences.break}}</small></div></li>{{else}}<li class="wb-empty">Drag a plane here to fly it, from the Actors tab or a Planes compendium.</li>{{/each}}</ul>
+          <h4>Record {{#if system.ace}}<em class="wb-ace">{{system.ace}}</em>{{/if}}</h4>
+          <div class="wb-grid"><label>Air kills<input type="number" name="system.kills.air" value="{{source.system.kills.air}}" min="0"></label><label>Surface kills<input type="number" name="system.kills.surface" value="{{source.system.kills.surface}}" min="0"></label></div>
+        </div>
+        <div class="tab wb-hangar {{#if (eq tabs.main "hangar")}}active{{/if}}" data-group="main" data-tab="hangar">
+          {{#if hangar.bay}}
+          <div class="wb-planes">{{#each hangar.planes}}<button type="button" data-action="pickPlane" data-id="{{id}}" class="{{#if on}}on{{/if}}"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{/each}}</div>
+          {{#with hangar.bay}}<div class="wb-bay" data-bay="{{id}}">
+            <div class="wb-loadouts"><b>Loadouts</b>{{#each loadouts}}<span class="wb-loadout {{#if on}}on{{/if}}"><button type="button" data-action="loadoutApply" data-id="{{id}}" title="Fit this loadout">{{name}}</button><button type="button" data-action="loadoutDelete" data-id="{{id}}" title="Delete this loadout" aria-label="Delete {{name}}"><i class="fa-solid fa-xmark"></i></button></span>{{/each}}<button type="button" class="wb-save" data-action="loadoutSave"><i class="fa-solid fa-floppy-disk"></i> Save current</button></div>
+            <h5>Guns</h5><div class="wb-cells">{{#each guns}}<button type="button" class="wb-cell {{#if mine}}mine{{/if}}" data-action="store" data-id="{{id}}" title="{{name}}. Click to move it to the hangar"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{else}}<i class="wb-slot">No guns</i>{{/each}}</div>
+            <h5>Hard points <small>{{used}} / {{max}}</small></h5><div class="wb-cells wb-points">{{#each stores}}<button type="button" class="wb-cell {{#if mine}}mine{{/if}}" style="grid-column:span {{span}}" data-action="store" data-id="{{id}}" title="{{name}}. Click to move it to the hangar"><img src="{{img}}" alt=""><span>{{name}}</span></button>{{/each}}{{#each empty}}<i class="wb-slot" title="Empty hard point. Drop a part here"></i>{{/each}}</div>
+            {{#if traits}}<h5>Traits</h5><div class="wb-tags">{{#each traits}}{{#if fixed}}<span title="Factory fit">{{name}}</span>{{else}}<button type="button" class="{{#if mine}}mine{{/if}}" data-action="store" data-id="{{id}}" title="Click to move it to the hangar">{{name}}</button>{{/if}}{{/each}}</div>{{/if}}
+            {{#if stowed}}<h5>Stowed gear</h5><div class="wb-tags">{{#each stowed}}<button type="button" class="{{#if mine}}mine{{/if}}" data-action="store" data-id="{{id}}" title="Click to move it to the hangar">{{name}}</button>{{/each}}</div>{{/if}}
+          </div>{{/with}}
+          {{else}}<p class="wb-empty">No plane yet. Drag one onto this sheet from the Actors tab or a Planes compendium.</p>{{/if}}
+          {{#each hangar.groups}}<h4>{{label}}</h4><ul class="wb-list">{{#each list}}<li class="wb-item draggable {{#if at}}wb-equipped{{/if}}" data-item-id="{{id}}" draggable="true">
+            <span class="wb-thumb"><img src="{{img}}" alt=""></span><div class="wb-item-main"><a data-action="itemChat" title="Show in chat">{{name}}{{#if qty}} ×{{qty}}{{/if}}</a><small>{{info}}{{#if ammo}} · Ammo {{ammo}}{{/if}}</small>{{#if at}}<small class="wb-where">On {{at}}</small>{{/if}}</div>
+            {{#if at}}<span class="wb-stamp" aria-label="Equipped">Equipped</span>{{/if}}
+            {{#if here}}<button type="button" class="wb-fit off" data-action="unfit">Remove</button>{{else}}<button type="button" class="wb-fit" data-action="fit" {{#if at}}title="Moves it from {{at}}"{{/if}}>Fit</button>{{/if}}
+            <div class="wb-ctl"><button type="button" data-action="itemEdit" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="itemDelete" title="Sell or discard"><i class="fa-solid fa-trash"></i></button></div></li>{{/each}}</ul>{{else}}<p class="wb-empty">The hangar is empty. Drag plane parts here from a Plane Parts compendium.</p>{{/each}}
+        </div>
+        <div class="tab {{#if (eq tabs.main "log")}}active{{/if}}" data-group="main" data-tab="log">{{> "wb.log" kind="Pilot" name=actor.name}}</div>
+        <div class="tab {{#if (eq tabs.main "notes")}}active{{/if}}" data-group="main" data-tab="notes">
+          <h4>Progress</h4>
+          <div class="wb-grid">{{#if standings}}<label title="Decides the Board Edition bonuses. Automatic: a player character">Counts as<select name="system.standing">{{selectOptions standings selected=source.system.standing}}</select></label>{{/if}}<label>Unspent XP<input type="number" name="system.xp" value="{{source.system.xp}}" min="0"></label><label>Stat Points<input type="number" name="system.statPoints" value="{{source.system.statPoints}}" min="0"></label>{{#unless useRank}}<label>Fame Points<input type="number" name="system.fp" value="{{source.system.fp}}" min="0"></label><label class="wb-check"><input type="checkbox" name="system.scandal" {{#if source.system.scandal}}checked{{/if}}>Scandal</label>{{/unless}}<label>Nationality<input type="text" name="system.nationality" value="{{source.system.nationality}}"></label></div>
+          <h4>Permanent adjustments</h4><div class="wb-grid"><label>Defence<input type="number" name="system.bonus.defence" value="{{source.system.bonus.defence}}"></label><label>Resist<input type="number" name="system.bonus.resist" value="{{source.system.bonus.resist}}"></label><label>Health<input type="number" name="system.bonus.health" value="{{source.system.bonus.health}}"></label></div>
+          <div class="wb-buttons"><button type="button" data-action="refill"><i class="fa-solid fa-rotate"></i> New session: refill Reserve</button><button type="button" data-action="repair"><i class="fa-solid fa-heart-pulse"></i> Heal fully</button></div>
+          {{> "wb.notes" label="Appearance" name="system.appearance" value=source.system.appearance html=appHTML uuid=actor.uuid editable=editable}}
+          {{> "wb.notes" label="Biography" name="system.biography" value=source.system.biography html=bioHTML uuid=actor.uuid editable=editable}}
+          {{> "wb.notes" label="Notes" name="system.notes" value=source.system.notes html=notesHTML uuid=actor.uuid editable=editable}}
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

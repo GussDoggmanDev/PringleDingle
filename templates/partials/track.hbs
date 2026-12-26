@@ -1,0 +1,1 @@
+<div class="wb-track {{state}}" {{#if label}}data-label="{{label}}"{{/if}}>{{#each boxes}}<button type="button" class="wb-box {{#if filled}}on{{/if}} {{#if bonus}}wb-bonus{{/if}}" data-action="box" data-track="{{../track}}" data-n="{{n}}" title="{{#if bonus}}Board Edition bonus{{else}}Box {{n}}{{/if}}"><i></i><span>{{wbTrack penalty}}</span></button>{{/each}}</div>

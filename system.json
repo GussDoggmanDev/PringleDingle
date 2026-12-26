@@ -1,0 +1,301 @@
+{
+  "id": "warbirds",
+  "title": "Warbirds Board Edition",
+  "description": "<p>Private tabletop edition of Warbirds: pilots, aircraft and dogfighting, with aircraft from the core book and the World War II and Jet Age sourcebooks.</p>",
+  "version": "1.20.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13"
+  },
+  "authors": [
+    {
+      "name": "Gears"
+    }
+  ],
+  "esmodules": [
+    "module/warbirds.mjs"
+  ],
+  "styles": [
+    "styles/warbirds.css",
+    "styles/theme.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "socket": true,
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "sq"
+  },
+  "primaryTokenAttribute": "health",
+  "secondaryTokenAttribute": null,
+  "documentTypes": {
+    "Actor": {
+      "pilot": {
+        "htmlFields": [
+          "appearance",
+          "biography",
+          "notes"
+        ]
+      },
+      "plane": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "notes"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "armament": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "subsystem": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armour": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "feature": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "planes-core",
+      "label": "Planes: CORE",
+      "path": "packs/planes-core",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "parts-core",
+      "label": "Plane Parts: CORE",
+      "path": "packs/parts-core",
+      "type": "Item",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "equipment",
+      "label": "Equipment",
+      "path": "packs/equipment",
+      "type": "Item",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "advantages",
+      "label": "Advantages and Disadvantages",
+      "path": "packs/advantages",
+      "type": "Item",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "npcs",
+      "label": "NPCs and Thugs",
+      "path": "packs/npcs",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "pilots",
+      "label": "Enemy Pilots",
+      "path": "packs/pilots",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "vehicles",
+      "label": "Airships, Trains and Targets",
+      "path": "packs/vehicles",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "planes-wwii",
+      "label": "Planes: WWII",
+      "path": "packs/planes-wwii",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "parts-wwii",
+      "label": "Plane Parts: WWII",
+      "path": "packs/parts-wwii",
+      "type": "Item",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "vehicles-wwii",
+      "label": "Zeppelins, Ships and Tanks: WWII",
+      "path": "packs/vehicles-wwii",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "planes-jet",
+      "label": "Planes: JET",
+      "path": "packs/planes-jet",
+      "type": "Actor",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "parts-jet",
+      "label": "Plane Parts: JET",
+      "path": "packs/parts-jet",
+      "type": "Item",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    },
+    {
+      "name": "rules",
+      "label": "Warbirds Rules",
+      "path": "packs/rules",
+      "type": "JournalEntry",
+      "system": "warbirds",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "private": false
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Warbirds: CORE",
+      "sorting": "m",
+      "color": "#4a5040",
+      "packs": [
+        "planes-core",
+        "parts-core",
+        "equipment",
+        "advantages",
+        "npcs",
+        "pilots",
+        "vehicles"
+      ]
+    },
+    {
+      "name": "Warbirds: WWII",
+      "sorting": "m",
+      "color": "#5c6238",
+      "packs": [
+        "planes-wwii",
+        "parts-wwii",
+        "vehicles-wwii"
+      ]
+    },
+    {
+      "name": "Warbirds: JET",
+      "sorting": "m",
+      "color": "#762324",
+      "packs": [
+        "planes-jet",
+        "parts-jet"
+      ]
+    }
+  ],
+  "background": "systems/warbirds/assets/ui/banner.webp",
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/warbirds/assets/ui/banner.webp",
+      "thumbnail": "systems/warbirds/assets/ui/banner.webp"
+    }
+  ]
+}

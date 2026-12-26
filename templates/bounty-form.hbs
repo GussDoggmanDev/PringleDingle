@@ -1,0 +1,8 @@
+<div class="wb-form">
+  <div class="wb-grid"><label>Name<input type="text" name="name" value="{{b.name}}" autofocus></label><label>Alias<input type="text" name="alias" value="{{b.alias}}"></label><label>Reward<input type="text" name="reward" value="{{b.reward}}"></label><label>Danger, 1 to 5<input type="number" name="danger" value="{{b.danger}}" min="1" max="5"></label></div>
+  <label class="wb-wide">Wanted for<input type="text" name="crime" value="{{b.crime}}"></label>
+  <div class="wb-grid"><label>Last seen<input type="text" name="seen" value="{{b.seen}}"></label><label>Picture<input type="text" name="img" value="{{b.img}}"></label>{{#unless own}}<label>Linked to<select name="actor">{{selectOptions choices selected=actor}}</select></label>{{/unless}}</div>
+  <label class="wb-wide">Description<textarea name="clues" rows="2">{{b.clues}}</textarea></label>
+  <p class="wb-note">{{link}}</p>
+  <div class="wb-grid"><label class="wb-check"><input type="checkbox" name="known" {{#if b.known}}checked{{/if}}>Players recognise its token on sight</label><label class="wb-check"><input type="checkbox" name="secret" {{#if b.secret}}checked{{/if}}>Keep name and picture secret until confirmed</label><label class="wb-check"><input type="checkbox" name="hidden" {{#if b.hidden}}checked{{/if}}>Hide from players</label></div>
+</div>

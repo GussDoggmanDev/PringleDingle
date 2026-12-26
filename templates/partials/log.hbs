@@ -1,0 +1,5 @@
+<div class="wb-telegram">
+  <header><span class="wb-tg-no">Form 7</span><h3>Flight Log</h3><span class="wb-tg-wing"><img src="systems/warbirds/assets/ui/emblem-dark.svg" alt=""></span></header>
+  <div class="wb-tg-form"><span><small>{{kind}}</small>{{name}}</span><span><small>Entries</small>{{log.length}}</span></div>
+  <ol>{{#each log}}<li data-log="{{id}}" class="{{#if d}}wb-tg-end{{/if}}" title="{{when}}"><p>{{t}}</p>{{#if ../editable}}<button type="button" data-action="logDelete" aria-label="Delete this line" title="Delete this line">X</button>{{/if}}</li>{{else}}<li class="wb-tg-none"><p>Nothing to report.</p></li>{{/each}}</ol>
+</div>

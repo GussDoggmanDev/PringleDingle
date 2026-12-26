@@ -1,0 +1,19 @@
+<div class="wb-body">
+  <header class="wb-head">
+    <button type="button" class="wb-portrait" data-action="portrait" title="Change portrait"><img src="{{actor.img}}" alt="{{actor.name}}"></button>
+    <div class="wb-ident"><input class="wb-name" type="text" name="name" value="{{source.name}}" aria-label="Name">
+      <div class="wb-stats"><div class="wb-stat"><h5>Health</h5><b>{{system.health.value}} / {{system.health.max}}</b></div><label class="wb-stat"><h5>Defence{{#if system.penalty}} ({{system.defence}}){{/if}}</h5><input type="number" name="system.baseDefence" value="{{source.system.baseDefence}}"></label><label class="wb-stat"><h5>Resist</h5><input type="number" name="system.baseResist" value="{{source.system.baseResist}}"></label><label class="wb-stat"><h5>Initiative</h5><input type="number" name="system.initiativeBonus" value="{{source.system.initiativeBonus}}"></label><label class="wb-stat"><h5>Attack</h5><input type="number" name="system.attackBonus" value="{{source.system.attackBonus}}"></label></div>
+      <div class="wb-condition">{{> "wb.track" boxes=system.track track="health" state=system.stateKey}}<span class="wb-state {{system.stateKey}}">{{system.state}}</span></div>
+      {{#if sides}}<div class="wb-idrow"><label class="wb-side" title="Sets the colour of the token">Side<select data-side aria-label="Side">{{#each sides}}<option value="{{v}}" {{#if on}}selected{{/if}}>{{l}}</option>{{/each}}</select></label></div>{{/if}}
+    </div>
+  </header>
+  <div class="wb-scroll wb-single">
+    <div class="wb-trio">{{#each statList}}<div><button type="button" data-action="stat" data-key="{{k}}">{{label}}</button><input type="number" name="system.stats.{{k}}" value="{{v}}" aria-label="{{label}}"></div>{{/each}}</div>
+    <div class="wb-grid"><label class="wb-check"><input type="checkbox" name="system.thug" {{#if source.system.thug}}checked{{/if}}>Thug: any hit takes them out</label><label class="wb-check"><input type="checkbox" name="system.lifeOnLine" {{#if source.system.lifeOnLine}}checked{{/if}}>Life on the Line</label><label>Health<input type="number" name="system.healthMax" value="{{source.system.healthMax}}" min="1"></label><label>Skill bonus<input type="number" name="system.skillBonus" value="{{source.system.skillBonus}}"></label></div>
+    <label class="wb-wide">Skills<input type="text" name="system.skillText" value="{{source.system.skillText}}"></label>
+    <div class="wb-buttons"><button type="button" data-action="npcRoll"><i class="fa-solid fa-dice"></i> Skill roll</button><button type="button" data-action="repair"><i class="fa-solid fa-heart-pulse"></i> Heal fully</button></div>
+    <h4>Weapons <button type="button" data-action="itemCreate" data-type="weapon" data-name="New weapon" title="Add weapon"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.carried" list=weapons empty="Unarmed."}}</ul>
+    {{#if others.length}}<h4>Other</h4><ul class="wb-list">{{> "wb.carried" list=others empty=""}}</ul>{{/if}}
+    {{> "wb.notes" label="Notes" name="system.notes" value=source.system.notes html=notesHTML uuid=actor.uuid editable=editable}}
+  </div>
+</div>

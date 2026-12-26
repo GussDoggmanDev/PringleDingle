@@ -1,0 +1,29 @@
+<div class="wb-body">
+  <header class="wb-boardhead"><input class="wb-name" type="text" name="name" value="{{name}}" aria-label="Board name">{{#if gm}}<button type="button" class="wb-chip" data-action="show"><i class="fa-solid fa-eye"></i> Show players</button><button type="button" class="wb-chip on" data-action="add"><i class="fa-solid fa-plus"></i> New mission</button>{{/if}}</header>
+  <div class="wb-mcols">
+    <section class="wb-mleft">
+      {{#if map}}<div class="wb-glass on {{#if placing}}placing{{/if}}" style="--r:{{map.ratio}}">
+        <div class="wb-mapinner"><img class="wb-worldmap" src="{{map.src}}" alt="World map" draggable="false">
+          {{#each pins}}<button type="button" class="wb-pin s-{{status}} {{#if on}}on{{/if}}" data-action="pick" data-entry="{{id}}" style="left:{{pin.x}}%;top:{{pin.y}}%" title="{{title}}" aria-label="{{title}}"><i class="fa-solid {{icon}}"></i></button>{{/each}}</div>
+        <div class="wb-grain"></div><div class="wb-scratch"></div><div class="wb-vig"></div>
+        <div class="wb-mapctl"><button type="button" data-action="mapFit" title="Show the whole map" aria-label="Show the whole map"><i class="fa-solid fa-expand"></i></button>{{#if canMap}}<button type="button" data-action="mapPick" title="Change the map" aria-label="Change the map"><i class="fa-solid fa-image"></i></button><button type="button" data-action="mapOff" title="Switch the map off" aria-label="Switch the map off"><i class="fa-solid fa-power-off"></i></button>{{/if}}</div>
+        {{#if placing}}<p class="wb-maphint">Click the map to pin this mission</p>{{/if}}
+      </div>
+      {{else}}<button type="button" class="wb-glass off" data-action="mapPick" aria-label="World map, switched off{{#if canMap}}. Click to choose a map{{/if}}" title="{{#if canMap}}Click to put up a world map{{else}}No world map yet{{/if}}"><i class="wb-candle c1"></i><i class="wb-candle c2"></i><i class="wb-candle c3"></i><i class="wb-pane"></i></button>{{/if}}
+      <nav class="wb-types">{{#each tabs}}<button type="button" data-action="filter" data-type="{{k}}" class="{{#if on}}on{{/if}}">{{#if icon}}<i class="fa-solid {{icon}}"></i>{{/if}}<span>{{l}}</span><b>{{n}}</b></button>{{/each}}</nav>
+      <ol class="wb-mlist">{{#each list}}<li><button type="button" class="wb-mcard {{#if on}}on{{/if}} {{#if over}}over{{/if}} {{#if hidden}}ghost{{/if}}" data-action="pick" data-entry="{{id}}"><i class="fa-solid {{icon}}"></i><span class="t"><b>{{title}}</b><small>{{typeLabel}}{{#if place}}, {{place}}{{/if}}{{#if hidden}} (hidden){{/if}}</small></span><span class="r"><span class="wb-pips">{{#each pips}}<i class="{{#if this}}on{{/if}}"></i>{{/each}}</span><small>{{#if stamp}}{{stamp}}{{else}}Pilots {{crewCount}}{{#if slots}}/{{slots}}{{/if}}{{/if}}</small></span></button></li>{{else}}<li class="wb-empty">{{#if gm}}Nothing here yet. Press New mission.{{else}}Nothing posted here yet.{{/if}}</li>{{/each}}</ol>
+    </section>
+    <section class="wb-mright">
+      {{#with order}}<article class="wb-order {{#if over}}over{{/if}}" data-entry="{{id}}">
+        <header><small>Order {{num}}. {{typeLabel}}</small><h3>{{title}}</h3>{{#if stamp}}<span class="wb-stamp s-{{status}}">{{stamp}}</span>{{/if}}</header>
+        <dl><div><dt>Danger</dt><dd class="wb-pips" title="{{danger}} of 5">{{#each pips}}<i class="{{#if this}}on{{/if}}"></i>{{/each}}</dd></div>{{#if client}}<div><dt>Client</dt><dd>{{client}}</dd></div>{{/if}}{{#if place}}<div><dt>Location</dt><dd>{{place}}</dd></div>{{/if}}{{#if reward}}<div><dt>Pay</dt><dd>{{reward}}</dd></div>{{/if}}</dl>
+        {{#if brief}}<p class="wb-brief">{{brief}}</p>{{/if}}
+        {{#if goals}}<h5>Objectives</h5><ul class="wb-goals">{{#each goals}}<li><button type="button" class="{{#if done}}done{{/if}}" data-action="goal" data-i="{{i}}" {{#unless ../../gm}}data-off{{/unless}}><i>{{#if done}}X{{/if}}</i><span>{{t}}</span></button></li>{{/each}}</ul>{{/if}}
+        <h5>Pilots {{crewCount}}{{#if slots}} of {{slots}}{{/if}}</h5>
+        <div class="wb-crew">{{#each crewList}}<span><img src="{{img}}" alt=""><b>{{name}}</b>{{#if callsign}}<em>{{callsign}}</em>{{/if}}{{#if mine}}{{#unless ../over}}<button type="button" data-action="crew" data-pilot="{{id}}" title="Take off this mission" aria-label="Take {{name}} off this mission">X</button>{{/unless}}{{/if}}</span>{{/each}}
+        {{#if canSign}}{{#if full}}<em>No places left.</em>{{else}}<button type="button" class="wb-sign" data-action="crew"><i class="fa-solid fa-signature"></i> Sign up</button>{{/if}}{{/if}}</div>
+        {{#if ../gm}}<footer><div class="wb-seg">{{#each statuses}}<button type="button" data-action="status" data-status="{{k}}" class="{{#if on}}on{{/if}}">{{l}}</button>{{/each}}</div><div class="wb-tools"><button type="button" data-action="place" class="{{#if ../placing}}on{{/if}}"><i class="fa-solid fa-location-dot"></i> {{#if pin}}Move pin{{else}}Pin on map{{/if}}</button>{{#if pin}}<button type="button" data-action="unplace">Unpin</button>{{/if}}<button type="button" data-action="announce">Post to chat</button><button type="button" data-action="hide">{{#if hidden}}Reveal{{else}}Hide{{/if}}</button><button type="button" data-action="edit">Edit</button><button type="button" data-action="del">Delete</button></div></footer>{{/if}}
+      </article>{{else}}<article class="wb-order none"><p>No orders posted.</p></article>{{/with}}
+    </section>
+  </div>
+</div>

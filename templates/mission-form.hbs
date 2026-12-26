@@ -1,0 +1,8 @@
+<div class="wb-form">
+  <label class="wb-wide">Title<input type="text" name="title" value="{{m.title}}" autofocus></label>
+  <div class="wb-grid"><label>Type<select name="type">{{selectOptions types selected=m.type}}</select></label><label>Danger, 1 to 5<input type="number" name="danger" value="{{m.danger}}" min="1" max="5"></label><label>Places, 0 for no limit<input type="number" name="slots" value="{{m.slots}}" min="0"></label></div>
+  <div class="wb-grid"><label>Client<input type="text" name="client" value="{{m.client}}"></label><label>Location<input type="text" name="place" value="{{m.place}}"></label><label>Pay<input type="text" name="reward" value="{{m.reward}}"></label></div>
+  <label class="wb-wide">Briefing<textarea name="brief" rows="4">{{m.brief}}</textarea></label>
+  <label class="wb-wide">Objectives, one per line<textarea name="goals" rows="3">{{goals}}</textarea></label>
+  <div class="wb-grid"><label class="wb-check"><input type="checkbox" name="hidden" {{#if m.hidden}}checked{{/if}}>Hide from players</label></div>
+</div>

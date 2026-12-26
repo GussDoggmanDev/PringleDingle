@@ -1,0 +1,15 @@
+<div class="wb-body">
+  <header class="wb-boardhead"><input class="wb-name" type="text" name="name" value="{{name}}" aria-label="Board name">{{#if canIdentify}}<button type="button" class="wb-chip" data-action="identify" title="Tells everyone whether your targeted token is on this board"><i class="fa-solid fa-binoculars"></i> Is my target wanted?</button>{{/if}}{{#if gm}}<button type="button" class="wb-chip" data-action="show"><i class="fa-solid fa-eye"></i> Show players</button><button type="button" class="wb-chip on" data-action="add"><i class="fa-solid fa-plus"></i> New bounty</button>{{/if}}</header>
+  <ol class="wb-posters">{{#each list}}<li class="wb-poster t{{tilt}} {{#if claimed}}claimed{{/if}} {{#if hidden}}ghost{{/if}}" data-entry="{{id}}">
+    <h3>Wanted</h3>
+    <div class="wb-face">{{#if face}}<img src="{{face}}" alt="{{title}}">{{else}}<b>?</b>{{/if}}{{#if claimed}}<span class="wb-slip"><span class="wb-stamp">Collected</span></span>{{else}}{{#if rank}}<span class="wb-slip"><span class="wb-stamp">Priority {{rank}}</span></span>{{/if}}{{/if}}</div>
+    <h4>{{title}}</h4>{{#if alias}}<p class="wb-alias">alias {{alias}}</p>{{/if}}
+    {{#if crime}}<p class="wb-crime">{{crime}}</p>{{/if}}
+    {{#if reward}}<p class="wb-reward"><small>Reward</small>{{reward}}</p>{{/if}}
+    <div class="wb-pips" title="Danger {{danger}} of 5"><small>Danger</small>{{#each pips}}<i class="{{#if this}}on{{/if}}"></i>{{/each}}</div>
+    {{#if seen}}<p class="wb-seen">Last seen: {{seen}}</p>{{/if}}{{#if clues}}<p class="wb-seen">{{clues}}</p>{{/if}}
+    {{#if by}}<p class="wb-seen">Taken by {{by}}</p>{{/if}}{{#if here}}<p class="wb-here">In this fight</p>{{/if}}
+    {{#if open}}<div class="wb-prio"><button type="button" data-action="mark" class="{{#if rank}}on{{/if}}">{{#if rank}}Unmark{{else}}Make priority{{/if}}</button>{{#if rank}}<button type="button" data-action="up" {{#if first}}disabled data-off{{/if}} title="Higher priority" aria-label="Higher priority"><i class="fa-solid fa-arrow-up"></i></button><button type="button" data-action="down" {{#if last}}disabled data-off{{/if}} title="Lower priority" aria-label="Lower priority"><i class="fa-solid fa-arrow-down"></i></button>{{/if}}</div>{{/if}}
+    {{#if ../gm}}<footer>{{#if claimed}}<button type="button" data-action="reopen">Reopen</button>{{else}}<button type="button" data-action="claim">Collected</button><button type="button" data-action="announce">Post to chat</button>{{/if}}<button type="button" data-action="hide">{{#if hidden}}Reveal{{else}}Hide{{/if}}</button>{{#if linked}}<button type="button" data-action="openActor">Open sheet</button>{{/if}}<button type="button" data-action="edit">Edit</button><button type="button" data-action="del">Delete</button></footer>{{/if}}
+  </li>{{else}}<li class="wb-noposter"><p>{{#if gm}}No bounties posted. Press New bounty, or drop an actor here.{{else}}No bounties posted.{{/if}}</p></li>{{/each}}</ol>
+</div>

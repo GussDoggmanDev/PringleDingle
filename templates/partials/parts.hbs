@@ -1,0 +1,6 @@
+{{#each list}}<li class="wb-item draggable" data-item-id="{{id}}" draggable="true">
+  <button type="button" class="wb-thumb" data-action="attack" title="Attack (Shift: skip the dialog)"><img src="{{img}}" alt=""><i class="fa-solid fa-dice-d6"></i></button>
+  <div class="wb-item-main"><a data-action="itemChat" title="Show in chat">{{name}}</a><small>{{#if system.slots}}{{system.slots}} pt · {{/if}}Acc {{wbSigned system.accuracy}} · Lead {{wbSigned system.damage}}{{#if system.ap}} · AP {{system.ap}}{{/if}}{{#if (gt system.attacks 1)}} · {{system.attacks}} attacks{{/if}}{{#if system.bvr}} · BVR{{/if}}{{#if system.er}} · ER{{/if}}{{wbReach this}}</small></div>
+  {{#if system.ammo.max}}<div class="wb-count"><button type="button" data-action="step" data-path="system.ammo.value" data-delta="-1">−</button><b>{{system.ammo.value}}<i>/{{wbFull this}}</i></b><button type="button" data-action="step" data-path="system.ammo.value" data-delta="1" data-max="{{wbFull this}}">+</button></div>{{/if}}
+  <div class="wb-ctl"><button type="button" data-action="itemEdit" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="itemDelete" title="Remove"><i class="fa-solid fa-trash"></i></button></div>
+</li>{{else}}<li class="wb-empty">{{empty}}</li>{{/each}}

@@ -1,0 +1,27 @@
+<div class="wb-body">
+  <header class="wb-chead"><label>Name<input type="text" data-who="name" value="{{who.name}}" placeholder="New Pilot"></label><label>Callsign<input type="text" data-who="callsign" value="{{who.callsign}}" placeholder="Given by the other pilots"></label><label>Occupation, gives free skills<select data-who="occupation"><option value="">Choose one</option>{{#each occupations}}<option value="{{k}}" {{#if on}}selected{{/if}}>{{l}}</option>{{/each}}</select></label></header>
+  <div class="wb-ccols">
+    <section>
+      <h4>Stats <span class="wb-left-n {{#if s.statLeft}}has{{/if}}"><b>{{s.statLeft}}</b> left</span></h4>
+      <div class="wb-cstats">{{#each stats}}<div><span>{{label}}</span><b>{{v}}</b><div><button type="button" data-action="bump" data-group="stats" data-k="{{k}}" data-d="-1" {{#unless down}}disabled{{/unless}} aria-label="Lower {{label}}">−</button><button type="button" data-action="bump" data-group="stats" data-k="{{k}}" data-d="1" {{#unless up}}disabled{{/unless}} aria-label="Raise {{label}}">+</button></div></div>{{/each}}</div>
+      <p class="wb-note">Lower one stat, to −2 at most, to raise another. Each Stat Point left over gives 2 skill points.</p>
+      <h4>Flight skills <span class="wb-left-n {{#if s.flightLeft}}has{{/if}}"><b>{{s.flightLeft}}</b> left</span></h4>
+      <ol class="wb-clist">{{#each flight}}<li class="{{#if level}}has{{/if}}"><i class="fa-solid {{icon}}"></i><span>{{label}}{{#if jet}} <small>jets only</small>{{/if}}</span><button type="button" data-action="bump" data-group="flight" data-k="{{k}}" data-d="-1" {{#unless down}}disabled{{/unless}} aria-label="Lower {{label}}">−</button><b>{{level}}</b><button type="button" data-action="bump" data-group="flight" data-k="{{k}}" data-d="1" {{#unless up}}disabled{{/unless}} aria-label="Raise {{label}}">+</button><em title="Skill + SA">{{total}}</em></li>{{/each}}</ol>
+      <h4>Result</h4>
+      <div class="wb-stats">{{#each result}}<div class="wb-stat"><h5>{{l}}</h5><b>{{v}}</b></div>{{/each}}</div>
+      <p class="wb-note">Resist counts the free flight jacket.</p>
+    </section>
+    <section class="wb-cright">
+      <nav class="wb-tabs"><a data-action="page" data-page="skills" class="{{#if onSkills}}active{{/if}}">Skills</a><a data-action="page" data-page="traits" class="{{#unless onSkills}}active{{/unless}}">Advantages and disadvantages{{#if chosen}} ({{chosen}}){{/if}}</a></nav>
+      {{#if onSkills}}
+      <h4><small>Star one skill as the Knack: it rolls two dice and keeps one</small><span class="wb-left-n {{#if s.skillLeft}}has{{/if}} {{#if over}}over{{/if}}"><b>{{s.skillLeft}}</b> left</span></h4>
+      <ol class="wb-clist wb-cskills">{{#each skills}}<li class="{{#if level}}has{{/if}}"><i class="fa-solid {{icon}}"></i><span title="{{from}}">{{label}}{{#if free}} <small>free {{free}}</small>{{/if}}</span>
+        <button type="button" class="wb-star {{#if knack}}on{{/if}}" data-action="knack" data-k="{{k}}" {{#unless canKnack}}disabled{{/unless}} title="Knack" aria-label="Make {{label}} the Knack" aria-pressed="{{#if knack}}true{{else}}false{{/if}}"><i class="fa-solid fa-star"></i></button><button type="button" data-action="bump" data-group="skills" data-k="{{k}}" data-d="-1" {{#unless down}}disabled{{/unless}} aria-label="Lower {{label}}">−</button><b>{{level}}</b><button type="button" data-action="bump" data-group="skills" data-k="{{k}}" data-d="1" {{#unless up}}disabled{{/unless}} aria-label="Raise {{label}}">+</button><em title="Skill + {{from}}">{{total}}</em></li>{{/each}}</ol>
+      {{else}}
+      <p class="wb-note">Optional. Balance one Major with one Major or two Minors, and add up to three Minor Advantages, each with a Minor Disadvantage.</p>
+      <div class="wb-ctraits">{{#each groups}}<div><h4>{{label}}</h4>{{#each list}}<div class="wb-trait {{#if on}}on{{/if}}"><b>{{name}}</b>{{#each forms}}<button type="button" data-action="trait" data-key="{{../key}}" data-sev="{{sev}}" class="{{#if on}}on{{/if}}" aria-pressed="{{#if on}}true{{else}}false{{/if}}"><em>{{label}}</em><span>{{effect}}</span></button>{{/each}}</div>{{/each}}</div>{{/each}}</div>
+      {{/if}}
+    </section>
+  </div>
+  <footer class="wb-cfoot"><p class="{{#if stop}}over{{/if}}">{{#if stop}}{{stop}}{{else}}{{#if todo}}Still to choose: {{todo}}.{{else}}All points spent. Ready to fly.{{/if}}{{/if}}</p><button type="button" class="wb-chip" data-action="reset">Start over</button><button type="button" class="wb-chip on" data-action="make" {{#if stop}}disabled{{/if}}><i class="fa-solid fa-check"></i> Create pilot</button></footer>
+</div>

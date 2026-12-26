@@ -1,0 +1,60 @@
+<div class="wb-body">
+  <header class="wb-head">
+    <button type="button" class="wb-portrait wb-blueprint" data-action="portrait" title="Change picture"><img src="{{actor.img}}" alt="{{actor.name}}"><span class="wb-exp wb-exp-{{system.expansion}}">{{expLabel}}</span></button>
+    <div class="wb-ident">
+      <input class="wb-name" type="text" name="name" value="{{source.name}}" placeholder="Aircraft" aria-label="Name">
+      <div class="wb-sub"><input type="text" name="system.modelName" value="{{source.system.modelName}}" placeholder="Type or nose art" aria-label="Type"><input type="text" name="system.group" value="{{source.system.group}}" placeholder="Role" aria-label="Role"></div>
+      <div class="wb-stats">
+        <label class="wb-stat"><h5>Perf.{{#if system.mods.performance}} ({{system.perf}}){{/if}}</h5><input type="number" name="system.performance" value="{{source.system.performance}}" min="0" aria-label="Performance"></label>
+        <label class="wb-stat"><h5>Armour{{#if system.mods.armour}} ({{system.armourTotal}}){{/if}}</h5><input type="number" name="system.armour" value="{{source.system.armour}}" min="0" aria-label="Armour"></label>
+        <div class="wb-stat"><h5>Structure</h5><b>{{system.structure.value}} / {{system.structure.max}}</b></div>
+        {{#if (eq system.planeClass "courier")}}<label class="wb-stat"><h5>Threat{{#if system.mods.threat}} ({{system.threatTotal}}){{/if}}</h5><input type="number" name="system.threat" value="{{source.system.threat}}" min="0" aria-label="Threat"></label>{{/if}}
+        {{#if jet}}<label class="wb-stat"><h5>Radar</h5><input type="number" name="system.radar" value="{{source.system.radar}}" aria-label="Radar"></label><label class="wb-stat"><h5>EPM</h5><input type="number" name="system.epm" value="{{source.system.epm}}" min="0" aria-label="EPM"></label><label class="wb-stat"><h5>Super</h5><input type="number" name="system.super" value="{{source.system.super}}" min="0" aria-label="Super"></label>{{/if}}
+      </div>
+      <div class="wb-condition">{{> "wb.track" boxes=system.track track="structure" state=system.stateKey}}<span class="wb-state {{system.stateKey}}">{{system.state}}{{#if system.totalPenalty}} ({{wbSigned system.totalPenalty}}){{/if}}</span></div>
+      <div class="wb-pilotbar">{{#if pilot}}<img src="{{pilot.img}}" alt=""><a data-action="openPilot"><b>{{pilot.name}}</b>{{#if pilot.system.callsign}} “{{pilot.system.callsign}}”{{/if}}</a><button type="button" data-action="unlink" title="Leave the cockpit"><i class="fa-solid fa-link-slash"></i></button>{{else}}<span class="wb-dropzone"><i class="fa-solid fa-user-astronaut"></i> {{#if system.crew.name}}<b>{{system.crew.name}}</b>{{else}}Drop a pilot here. Until then, the crew values are used.{{/if}}</span>{{#if enemyPilots}}<select data-enemy-pilot aria-label="Enemy pilot"><option value="">Enemy pilot…</option>{{#each enemyPilots}}<option value="{{id}}">{{name}}</option>{{/each}}</select>{{/if}}{{/if}}
+        <span class="wb-res">Reserve <button type="button" data-action="step" data-pilot="1" data-delta="-1" aria-label="Spend Reserve">−</button><b>{{reserve.value}}</b><button type="button" data-action="step" data-pilot="1" data-delta="1" aria-label="Gain Reserve">+</button></span></div>
+      <div class="wb-idrow"><button type="button" class="wb-switch {{#if system.art.on}}on{{/if}}" data-action="artToggle" aria-pressed="{{system.art.on}}" title="Switch between the plane's own token picture and yours"><i></i><span>Custom token art</span></button><button type="button" data-action="artPick" title="Pick another picture">{{#if system.art.src}}<img src="{{system.art.src}}" alt="">{{/if}}Choose…</button>{{#if sides}}<label class="wb-side" title="Sets the colour of the token">Side<select data-side aria-label="Side">{{#each sides}}<option value="{{v}}" {{#if on}}selected{{/if}}>{{l}}</option>{{/each}}</select></label>{{/if}}</div>
+    </div>
+  </header>
+  <div class="wb-cols">
+    <section class="wb-left">
+      <h4>Manoeuvres</h4>
+      <div class="wb-moves">{{#each main}}<button type="button" data-action="plane" data-key="{{k}}" title="Shift: skip the dialog"><i class="fa-solid {{icon}}"></i><span>{{label}}</span><b>{{v}}</b></button>{{/each}}</div>
+      <h4>Defence in use</h4>
+      <div class="wb-defs">{{#each defs}}<button type="button" data-action="stance" data-key="{{k}}" class="{{#if on}}on{{/if}} {{#if off}}off{{/if}}" title="{{#if off}}Needs Performance 3 and an undamaged track{{/if}}"><span>{{label}}</span><b>{{v}}</b></button>{{/each}}</div>
+      <div class="wb-toggles"><button type="button" class="wb-chip {{#if system.hold}}on{{/if}}" data-action="holdFire" title="Hold fire for +1 to the next attack, to +2">Holding fire {{wbSigned system.hold}}</button><button type="button" class="wb-chip {{#if system.strafingRun}}on{{/if}}" data-action="strafeMode" title="Applies traits that only work while strafing">Strafing run</button><label class="wb-chip">Stunt bonus <input type="number" name="system.dogfightBonus" value="{{source.system.dogfightBonus}}" aria-label="Stunt bonus"></label></div>
+      <h4>Other rolls</h4>
+      <div class="wb-util">{{#each utility}}<button type="button" data-action="plane" data-key="{{k}}">{{label}}{{#if d}} <em>{{d}}</em>{{/if}}</button>{{/each}}</div>
+      <h4>{{#if pilot}}Pilot in the cockpit{{else}}Crew values{{/if}}</h4>
+      {{#if pilot}}<ul class="wb-kv"><li><span>SA</span><b>{{wbSigned system.sa}}</b></li>{{#each crewSkills}}<li><span>{{label}}</span><b>{{v}}</b></li>{{/each}}</ul>
+      {{else}}<div class="wb-grid wb-crew">{{#if standings}}<label class="wb-standing" title="Decides the Board Edition bonuses">Counts as<select name="system.crew.standing">{{selectOptions standings selected=source.system.crew.standing}}</select></label>{{/if}}<label>SA<input type="number" name="system.crew.sa" value="{{source.system.crew.sa}}"></label>{{#each crewSkills}}<label>{{label}}<input type="number" name="system.crew.{{k}}" value="{{v}}" min="0" max="6"></label>{{/each}}</div>{{/if}}
+    </section>
+    <section class="wb-right">
+      <nav class="wb-tabs tabs" data-group="main">{{#each (wbTabs "arms:Weapons" "traits:Traits" "data:Data" "log:Log" "notes:Notes")}}<a data-action="tab" data-group="main" data-tab="{{k}}" class="{{#if (eq k ../tabs.main)}}active{{/if}}">{{l}}</a>{{/each}}</nav>
+      <div class="wb-scroll">
+        <div class="tab {{#if (eq tabs.main "arms")}}active{{/if}}" data-group="main" data-tab="arms">
+          <h4>Guns <small>Gunnery 1d6{{gunR}}</small><button type="button" data-action="itemCreate" data-type="armament" data-category="gun" data-name="New gun" title="Add gun"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.parts" list=guns empty="No guns. Drop one here from Plane Parts."}}</ul>
+          <h4>Hard points <small class="{{#if over}}wb-over{{/if}}">{{system.hardpointsUsed}} / {{system.hardpointsMax}} used · Ordinance 1d6{{ordR}}</small><button type="button" data-action="itemCreate" data-type="armament" data-category="ordinance" data-name="New ordinance" title="Add ordinance"><i class="fa-solid fa-plus"></i></button></h4><ul class="wb-list">{{> "wb.parts" list=stores empty="Nothing mounted. Drop bombs, rockets, missiles or fuel tanks here."}}</ul>
+          {{#if system.loadNotes}}<p class="wb-note"><b>Printed load:</b> {{system.loadNotes}}</p>{{/if}}
+          {{#if stowed.length}}<h4>Stowed gear</h4><ul class="wb-list">{{#each stowed}}<li class="wb-item draggable" data-item-id="{{id}}" draggable="true"><span class="wb-thumb"><img src="{{img}}" alt=""></span><div class="wb-item-main"><a data-action="itemChat">{{name}}</a></div><div class="wb-ctl"><button type="button" data-action="itemDelete" title="Unload"><i class="fa-solid fa-trash"></i></button></div></li>{{/each}}</ul>{{/if}}
+          <div class="wb-buttons"><button type="button" data-action="rearm"><i class="fa-solid fa-gas-pump"></i> Refuel and rearm</button><button type="button" data-action="repair"><i class="fa-solid fa-wrench"></i> Repair</button><button type="button" data-action="parts"><i class="fa-solid fa-boxes-stacked"></i> Open Plane Parts</button></div>
+        </div>
+        <div class="tab {{#if (eq tabs.main "traits")}}active{{/if}}" data-group="main" data-tab="traits">
+          {{#if canMerge}}<div class="wb-callout">This aircraft has all three first Dogfighting traits. <button type="button" data-action="merge">Swap them for +1 Performance</button></div>{{/if}}
+          {{#each traitGroups}}<h4>{{label}}</h4><ul class="wb-list">{{#each list}}<li class="wb-item draggable" data-item-id="{{id}}" draggable="true"><span class="wb-thumb"><img src="{{img}}" alt=""></span><div class="wb-item-main"><a data-action="itemChat" title="Show in chat">{{name}}</a><small>{{system.effect}}</small></div>{{#if system.uses.max}}<div class="wb-count"><button type="button" data-action="step" data-path="system.uses.value" data-delta="-1">−</button><b>{{system.uses.value}}<i>/{{system.uses.max}}</i></b><button type="button" data-action="step" data-path="system.uses.value" data-delta="1" data-max="{{system.uses.max}}">+</button></div>{{/if}}<div class="wb-ctl">{{#if system.included}}<i class="fa-solid fa-lock" title="Factory fit: its Performance, Armour and Structure changes are already in the stat line"></i>{{/if}}<button type="button" data-action="itemEdit" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="itemDelete" title="Remove"><i class="fa-solid fa-trash"></i></button></div></li>{{/each}}</ul>{{else}}<p class="wb-empty">No traits. Drop some here from Plane Parts.</p>{{/each}}
+        </div>
+        <div class="tab {{#if (eq tabs.main "data")}}active{{/if}}" data-group="main" data-tab="data">
+          <div class="wb-grid"><label>Expansion<select name="system.expansion">{{selectOptions expansions selected=source.system.expansion}}</select></label><label>Class<select name="system.planeClass">{{selectOptions classes selected=source.system.planeClass}}</select></label>
+          <label>Structure<input type="number" name="system.structureBase" value="{{source.system.structureBase}}" min="1"></label><label>Penalty track<input type="text" name="system.trackText" value="{{source.system.trackText}}" placeholder="standard"></label><label>Hard points<input type="number" name="system.hardpoints" value="{{source.system.hardpoints}}" min="0"></label><label class="wb-check"><input type="checkbox" name="system.hasRadar" {{#if source.system.hasRadar}}checked{{/if}}>Has radar</label>
+          <label>Token art points<select name="system.nose" data-dtype="Number">{{selectOptions facings selected=source.system.nose}}</select></label><label>Ceiling<input type="text" name="system.ceiling" value="{{source.system.ceiling}}"></label><label>Endurance / range<input type="text" name="system.endurance" value="{{source.system.endurance}}"></label><label>Cargo<input type="text" name="system.cargo" value="{{source.system.cargo}}"></label><label>Radio<input type="text" name="system.radio" value="{{source.system.radio}}"></label></div>
+          <label class="wb-wide">Printed load<input type="text" name="system.loadNotes" value="{{source.system.loadNotes}}"></label>
+          <label class="wb-wide">Special rules<textarea name="system.special" rows="3">{{source.system.special}}</textarea></label>{{#if system.source}}<p class="wb-note">Source: {{system.source}}</p>{{/if}}
+        </div>
+        <div class="tab {{#if (eq tabs.main "log")}}active{{/if}}" data-group="main" data-tab="log">{{> "wb.log" kind="Aircraft" name=actor.name}}</div>
+        <div class="tab {{#if (eq tabs.main "notes")}}active{{/if}}" data-group="main" data-tab="notes">{{> "wb.notes" label="Notes" name="system.notes" value=source.system.notes html=notesHTML uuid=actor.uuid editable=editable}}</div>
+      </div>
+      {{#if system.special}}<p class="wb-special"><i class="fa-solid fa-circle-info"></i> {{system.special}}</p>{{/if}}
+    </section>
+  </div>
+</div>

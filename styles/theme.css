@@ -1,0 +1,93 @@
+/* Whole-interface theme. Every rule needs body.warbirds-ui, so turning the setting off restores stock Foundry. */
+body.warbirds-ui{
+  --font-primary:"WB Text","WB Text Ext","Signika",sans-serif;--font-body:"WB Text","WB Text Ext","Signika",sans-serif;--font-h1:"WB Stencil","Signika",sans-serif;--font-h2:"WB Stencil","Signika",sans-serif;--font-h3:"WB Stencil","Signika",sans-serif;--font-h4:"WB Text","Signika",sans-serif;
+  --wbt-plate:url(../assets/ui/plate.svg);--wbt-platered:url(../assets/ui/plate-red.svg);--wbt-frame:url(../assets/ui/frame.svg);
+  font-family:var(--font-primary)}
+/* dark surfaces: sidebar, controls, players, hotbar */
+.warbirds-ui :is(#interface,#ui-left,#ui-right,#ui-top,#ui-bottom,#ui-middle){
+  --color-text-primary:var(--wb-cream);--color-text-secondary:var(--wb-cream2);--color-text-emphatic:#fff8e4;--color-text-subtle:var(--wb-cream2);
+  --control-bg-color:#2a2b25;--control-border-color:var(--wb-edge);--control-icon-color:var(--wb-cream);--control-hover-bg-color:#43483a;--control-hover-border-color:var(--wb-edge);--control-active-bg-color:var(--wb-redc);--control-active-border-color:var(--wb-edge);--control-active-icon-color:#fff5df;--control-active-text-color:#fff5df;
+  --button-background-color:#2a2b25;--button-text-color:var(--wb-cream);--button-border-color:#676d5a;--button-hover-background-color:var(--wb-redc);--button-hover-text-color:#fff;--button-hover-border-color:var(--wb-edge);
+  --input-background-color:#d8ccb2;--input-text-color:var(--wb-ink);--input-border-color:var(--wb-edge);--input-placeholder-color:#5d563f;--color-border-highlight:var(--wb-brass);--color-warm-1:#d8b765;--color-warm-2:var(--wb-brass);--color-warm-3:#8c6d33;--sidebar-background:transparent}
+.warbirds-ui .ui-control{background:var(--wb-panel) #2a2b25;color:var(--wb-cream);border:6px solid transparent;border-image:var(--wbt-plate) 10 /7px;border-radius:0;text-shadow:none}
+.warbirds-ui .ui-control:not([class*="fa-"]){font-family:var(--wb-text)}
+.warbirds-ui .ui-control:hover{background:#474c3d;color:#fff}
+.warbirds-ui .ui-control:is([aria-pressed=true],.active,.view){background:var(--wb-red) var(--wb-redc);border-image-source:var(--wbt-platered);color:#fff5df}
+.warbirds-ui .ui-control:is(.icon){padding:0}
+/* scene navigation */
+.warbirds-ui #scene-navigation .scene{font-size:17px;font-weight:600;letter-spacing:.02em;padding:0 10px}
+.warbirds-ui #scene-navigation .scene.gm{color:var(--wb-brass)}
+.warbirds-ui #scene-navigation .scene-players .scene-player{border-radius:1px}
+/* scene controls */
+.warbirds-ui #scene-controls .ui-control{font-size:17px}
+.warbirds-ui #scene-controls-layers,.warbirds-ui #scene-controls-tools{gap:5px}
+/* players */
+/* Foundry keeps this box narrow and lets the names and the latency stick out of it, so it has to grow with them and must never be clipped. */
+.warbirds-ui #players{box-sizing:border-box;width:max-content;min-width:200px;max-width:none;height:auto;overflow:visible;align-self:flex-start;background:var(--wb-metal) #59604e;border:1px solid var(--wb-edge);border-radius:0;padding:8px;box-shadow:inset 0 0 0 1px #868d75,0 3px 8px #0009;font-family:var(--wb-text);font-size:16px}
+.warbirds-ui #players>*{max-width:none;border-radius:0}
+.warbirds-ui #players .players-list{background:none;border:0;padding:0;box-shadow:none}
+.warbirds-ui #players :is(#players-active,#players-inactive){background:var(--wb-panel) var(--wb-black);border:1px solid var(--wb-edge);padding:4px 8px}
+.warbirds-ui #players .player-name{color:var(--wb-cream)}
+/* hotbar */
+.warbirds-ui #hotbar #action-bar{background:var(--wb-metal) #59604e;border:1px solid var(--wb-edge);box-shadow:inset 0 0 0 1px #868d75,0 3px 10px #000a;padding:7px 9px;gap:4px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px)}
+.warbirds-ui #hotbar .slot{background:var(--wb-panel) var(--wb-black);border:5px solid transparent;border-image:var(--wbt-plate) 10 /6px;border-radius:0;box-shadow:none;outline:none}
+.warbirds-ui #hotbar .slot:hover{border-image-source:var(--wbt-platered)}
+.warbirds-ui #hotbar .slot .key{font:700 14px/1 var(--wb-text);color:var(--wb-cream);text-shadow:0 0 3px #000,0 0 3px #000}
+.warbirds-ui #hotbar :is(#hotbar-controls-left,#hotbar-controls-right) button{color:var(--wb-cream)}
+.warbirds-ui #hotbar .page-number{font:700 18px/1 var(--wb-stencil);color:var(--wb-cream)}
+/* sidebar */
+.warbirds-ui #sidebar{font-family:var(--wb-text);font-size:16px}
+/* Foundry gives every tab the full sidebar width, so the frame is drawn over the panel and takes no room from it */
+.warbirds-ui #sidebar-content{position:relative;isolation:isolate;box-sizing:border-box;padding-block:8px;background:var(--wb-metal) #59604e;border:0;border-radius:0;box-shadow:0 6px 16px #000a}
+.warbirds-ui #sidebar-content::after{content:"";position:absolute;inset:0;border:18px solid transparent;border-image:var(--wbt-frame) 24 /18px;pointer-events:none;z-index:5}
+.warbirds-ui #sidebar-tabs .ui-control{font-size:17px}
+.warbirds-ui #sidebar-tabs .notification-pip{color:#e3533f}
+.warbirds-ui #sidebar :is(.directory-header,.combat-tracker-header,.settings-header){background:none}
+.warbirds-ui .sidebar-tab{background:none}
+.warbirds-ui .directory .directory-list{scrollbar-color:var(--wb-black) transparent}
+.warbirds-ui .directory .directory-item.entry{background:var(--wb-panel) var(--wb-black);border:1px solid var(--wb-edge);border-radius:0;box-shadow:inset 0 0 0 1px #4a4f42;margin-bottom:2px}
+.warbirds-ui .directory .directory-item.entry:hover{background:var(--wb-red) var(--wb-redc)}
+.warbirds-ui .directory .directory-item .entry-name{color:var(--wb-cream);font-size:17px;font-weight:500;text-shadow:none}
+.warbirds-ui .directory .directory-item .thumbnail{object-fit:contain}
+.warbirds-ui .directory .directory-item.folder>.folder-header{background-color:#3d4233;background-image:linear-gradient(#0000,#0003);border:1px solid var(--wb-edge);border-radius:0;box-shadow:inset 0 0 0 1px #798069;color:var(--wb-cream);text-shadow:none;font-weight:700;letter-spacing:.03em}
+.warbirds-ui .directory .subdirectory{border-color:var(--wb-olive)}
+.warbirds-ui #sidebar :is(.directory-header,.directory-footer,.settings,.combat-tracker-header,.combat-controls) button:not(.inline-control,.icon,.ui-control){background:var(--wb-panel) #2a2b25;color:var(--wb-cream);border:1px solid var(--wb-edge);border-radius:2px;box-shadow:inset 0 0 0 1px #676d5a;font-weight:600}
+.warbirds-ui #sidebar :is(.directory-header,.directory-footer,.settings,.combat-tracker-header,.combat-controls) button:not(.inline-control,.icon,.ui-control):hover{background:var(--wb-red) var(--wb-redc);color:#fff}
+.warbirds-ui #sidebar .wb-create.wb-create.wb-create button:not(.inline-control,.icon,.ui-control){background:var(--wb-red) var(--wb-redc);box-shadow:inset 0 0 0 1px #a65a50;font-weight:700}
+.warbirds-ui #sidebar input:is([type=text],[type=search],[type=number]){background:#d8ccb2;color:var(--wb-ink);border:1px solid var(--wb-edge);border-radius:1px}
+.warbirds-ui #sidebar :is(h4.divider,.divider){font-family:var(--wb-stencil);letter-spacing:.05em}
+/* combat tracker */
+.warbirds-ui .combat-tracker .combatant{background:var(--wb-panel) var(--wb-black);border:1px solid var(--wb-edge);border-radius:0;color:var(--wb-cream);margin-bottom:2px}
+.warbirds-ui .combat-tracker .combatant.active{background:var(--wb-red) var(--wb-redc)}
+.warbirds-ui .combat-tracker .combatant :is(.token-name,.token-name strong,.token-initiative){color:var(--wb-cream);font-size:17px}
+.warbirds-ui .combat-tracker .token-initiative{font-weight:700}
+/* chat */
+.warbirds-ui :is(#chat,#chat-notifications,.chat-popout) .chat-message{background:var(--wb-paper) #d6c9ae;color:var(--wb-ink);border:1px solid var(--wb-edge);border-radius:0;box-shadow:inset 0 0 0 1px #a79a7e;font-family:var(--wb-text);font-size:16px;
+  --color-text-primary:var(--wb-ink);--color-text-secondary:var(--wb-ink2);--color-text-emphatic:#000;--color-text-subtle:var(--wb-ink2)}
+.warbirds-ui .chat-message .message-sender{font-family:var(--wb-text);font-weight:700;font-size:17px;color:var(--wb-ink)}
+.warbirds-ui .chat-message .message-metadata{color:var(--wb-ink2)}
+.warbirds-ui .chat-message.whisper{background:var(--wb-paper) #b9bba0;background-blend-mode:multiply}
+.warbirds-ui .chat-message .dice-roll :is(.dice-formula,.dice-total){background:#efe6d0;border:1px solid var(--wb-line);border-radius:0;color:var(--wb-ink);box-shadow:none}
+.warbirds-ui .chat-message .dice-roll .dice-total{font:800 26px/1.2 var(--wb-stencil)}
+.warbirds-ui #chat-message{background:#d8ccb2;color:var(--wb-ink);border:1px solid var(--wb-edge);border-radius:0;font-family:var(--wb-text);font-size:17px;box-shadow:inset 0 0 0 2px #8b8068}
+.warbirds-ui #chat-message::placeholder{color:#5d563f}
+/* windows that are not ours */
+.warbirds-ui :is(.application,.window-app):not(.warbirds,#interface,.tour,#pause,#chat-notifications,.sidebar-tab,.faded-ui){--wbw:1}
+.warbirds-ui :is(.application:has(>.window-header),.window-app):not(.warbirds){background:var(--wb-metal) #59604e;border:1px solid var(--wb-edge);border-radius:0;box-shadow:inset 0 0 0 1px #868d75,0 8px 22px #000b;font-family:var(--wb-text);font-size:16px}
+.warbirds-ui :is(.application,.window-app):not(.warbirds)>.window-header{background:var(--wb-panel) #2a2b25;color:var(--wb-cream);border:0;border-bottom:2px solid var(--wb-edge);border-radius:0}
+.warbirds-ui :is(.application,.window-app):not(.warbirds)>.window-header .window-title{font:700 19px/1.2 var(--wb-stencil);letter-spacing:.05em;text-transform:uppercase;color:var(--wb-cream);text-shadow:none}
+.warbirds-ui :is(.application,.window-app):not(.warbirds)>.window-header :is(.header-control,.header-button){color:var(--wb-cream);background:none}
+.warbirds-ui :is(.application,.window-app):not(.warbirds)>.window-header :is(.header-control,.header-button):hover{color:#ff9c86}
+.warbirds-ui .application.theme-light:not(.warbirds)>.window-content,.warbirds-ui .window-app:not(.warbirds)>.window-content{background:var(--wb-paper) #d6c9ae;color:var(--wb-ink)}
+.warbirds-ui .application:not(.warbirds,.theme-light)>.window-content{background:var(--wb-panel) #2a2b25;
+  --color-text-primary:var(--wb-cream);--color-text-secondary:var(--wb-cream2);--color-text-emphatic:#fff8e4;--color-text-subtle:var(--wb-cream2);--color-form-label:var(--wb-cream);--color-form-hint:var(--wb-cream2);--button-background-color:#3a3f32;--button-text-color:var(--wb-cream);--button-border-color:#676d5a;--button-hover-background-color:var(--wb-redc);--button-hover-text-color:#fff;--button-hover-border-color:#a65a50;--input-background-color:#191a16;--input-text-color:var(--wb-cream);--input-border-color:#676d5a;--color-fieldset-border:#676d5a;--color-tabs-border:#676d5a;color:var(--wb-cream)}
+.warbirds-ui .application:not(.warbirds)>.window-content button:not(.icon,.inline-control,.ui-control,.entry,.plain){border-radius:2px}
+.warbirds-ui .application.compendium-directory .directory-item{color:var(--wb-cream)}
+/* tooltip, context menu, notifications, pause */
+.warbirds-ui #tooltip{background:var(--wb-panel) #2a2b25;color:var(--wb-cream);border:1px solid #7b826d;border-radius:0;font-family:var(--wb-text)}
+.warbirds-ui #context-menu{background:var(--wb-panel) #2a2b25;border:1px solid #7b826d;border-radius:0;color:var(--wb-cream)}
+.warbirds-ui #context-menu .context-item:hover{background:var(--wb-redc);color:#fff}
+.warbirds-ui #notifications .notification{border-radius:0;border:1px solid var(--wb-edge);font-family:var(--wb-text);font-size:17px}
+.warbirds-ui #pause figcaption{font:800 44px/1 var(--wb-stencil);letter-spacing:.12em;text-transform:uppercase;color:var(--wb-cream)}
+.warbirds-ui #pause img{content:url(../assets/ui/emblem.svg);animation:none!important;transform:none!important;opacity:.95}
+.warbirds-ui #logo{content:url(../assets/ui/emblem.svg)}

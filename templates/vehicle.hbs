@@ -1,0 +1,23 @@
+<div class="wb-body">
+  <header class="wb-head">
+    <button type="button" class="wb-portrait" data-action="portrait" title="Change picture"><img src="{{actor.img}}" alt="{{actor.name}}"></button>
+    <div class="wb-ident"><input class="wb-name" type="text" name="name" value="{{source.name}}" aria-label="Name">
+      <div class="wb-stats"><label class="wb-stat"><h5>Armour</h5><input type="number" name="system.armour" value="{{source.system.armour}}" min="0"></label><label class="wb-stat"><h5>Perf.</h5><input type="number" name="system.performance" value="{{source.system.performance}}" min="0"></label><div class="wb-stat"><h5>Structure</h5><b>{{system.structure.value}} / {{system.structure.max}}</b></div><label class="wb-stat"><h5>Defence ({{system.defence}})</h5><input type="number" name="system.baseDefence" value="{{source.system.baseDefence}}"></label><label class="wb-stat"><h5>Threat ({{system.threatTotal}})</h5><input type="number" name="system.threat" value="{{source.system.threat}}" min="0"></label></div>
+      <div class="wb-condition">{{> "wb.track" boxes=system.track track="structure" state=system.stateKey}}<span class="wb-state {{system.stateKey}}">{{system.state}}{{#if system.penalty}} ({{wbSigned system.penalty}}){{/if}}</span></div>
+    </div>
+  </header>
+  <div class="wb-scroll wb-single">
+    {{#if system.special}}<p class="wb-note">{{system.special}}</p>{{/if}}
+    <h4>Sub-systems <small>Random hits use 1d6</small><button type="button" data-action="hitLocation" title="Roll a hit location"><i class="fa-solid fa-dice-d6"></i></button><button type="button" data-action="itemCreate" data-type="subsystem" data-name="New sub-system" title="Add sub-system"><i class="fa-solid fa-plus"></i></button></h4>
+    <ul class="wb-list">{{#each subs}}<li class="wb-item wb-sub {{#if system.disabled}}dead{{/if}} draggable" data-item-id="{{id}}" draggable="true"><span class="wb-hit">{{system.hitMin}}{{#if (ne system.hitMin system.hitMax)}}–{{system.hitMax}}{{/if}}</span>
+      {{#if system.hasAttack}}<button type="button" class="wb-thumb" data-action="attack" title="Fire"><img src="{{img}}" alt=""><i class="fa-solid fa-dice-d6"></i></button>{{else}}<span class="wb-thumb"><img src="{{img}}" alt=""></span>{{/if}}
+      <div class="wb-item-main"><a data-action="itemChat" title="Show in chat">{{name}}{{#if (gt system.count 1)}} ({{system.destroyed}}/{{system.count}} lost){{/if}}</a><small>Def {{system.defence}} · Arm {{system.armour}}{{#if system.hasAttack}} · 1d6{{wbSigned system.attack}}, Lead {{wbSigned system.damage}}{{#if system.ap}}, AP {{system.ap}}{{/if}}{{#if ../helmed}}{{wbReach this}}{{/if}}{{/if}}</small>{{#if system.special}}<small>{{system.special}}</small>{{/if}}</div>
+      <div class="wb-track wb-mini">{{#each system.boxes}}<button type="button" class="wb-box {{#if filled}}on{{/if}}" data-action="box" data-n="{{n}}" title="Box {{n}}"><i></i></button>{{/each}}</div>
+      <div class="wb-ctl"><button type="button" data-action="itemEdit" title="Edit"><i class="fa-solid fa-pen"></i></button><button type="button" data-action="itemDelete" title="Remove"><i class="fa-solid fa-trash"></i></button></div></li>{{else}}<li class="wb-empty">No sub-systems.</li>{{/each}}</ul>
+    <div class="wb-buttons"><button type="button" data-action="repair"><i class="fa-solid fa-wrench"></i> Repair everything</button></div>
+    <h4>Data</h4>
+    <div class="wb-grid"><label>Kind<select name="system.kind">{{selectOptions kinds selected=source.system.kind}}</select></label><label>Expansion<select name="system.expansion">{{selectOptions expansions selected=source.system.expansion}}</select></label>{{#if helmed}}<label title="Added with Performance to the 1d6 for turn order and speed">Helm<input type="number" name="system.helm" value="{{source.system.helm}}" min="0"></label><label title="Width of the hull as a percentage of its length. Shots must reach the hull">Beam, %<input type="number" name="system.beam" value="{{source.system.beam}}" min="5" max="100"></label>{{/if}}<label>Structure<input type="number" name="system.structureBase" value="{{source.system.structureBase}}" min="1"></label><label>Penalty track<input type="text" name="system.trackText" value="{{source.system.trackText}}" placeholder="standard"></label></div>
+    <label class="wb-wide">Special rules<textarea name="system.special" rows="2">{{source.system.special}}</textarea></label>
+    {{> "wb.notes" label="Notes" name="system.notes" value=source.system.notes html=notesHTML uuid=actor.uuid editable=editable}}
+  </div>
+</div>

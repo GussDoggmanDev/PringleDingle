@@ -1,0 +1,21 @@
+<div class="wb-card {{#if hasTarget}}{{#if success}}wb-ok{{else}}wb-fail{{/if}}{{/if}} {{#if crit}}wb-crit{{/if}}">
+  {{#if private}}<p class="wb-hush"><i class="fa-solid fa-eye-slash"></i> Private: players see a question mark</p>{{/if}}
+  <header><img src="{{img}}" alt=""><div><h3>{{title}}</h3>{{#if sub}}<p>{{sub}}</p>{{/if}}</div></header>
+  <div class="wb-card-roll">
+    <span class="wb-dice">{{#each dice}}<i class="wb-pip wb-pip-{{face}} {{#unless kept}}wb-dropped{{/unless}}" data-face="{{face}}" title="{{face}}"></i>{{/each}}</span>
+    <span class="wb-op">{{wbSigned base}}{{#if reserve}} <em title="Reserve">+{{reserve}}R</em>{{/if}}{{#if awesome}} <em title="Awesome">+1A</em>{{/if}}</span>
+    <span class="wb-op">=</span><b class="wb-total">{{total}}</b>
+  </div>
+  {{#if partsText}}<p class="wb-parts">{{partsText}}</p>{{/if}}
+  {{#if hasTarget}}<div class="wb-result"><span>{{#if threat}}Threat{{else if diffLabel}}{{diffLabel}}{{else}}Difficulty{{/if}} <b>{{difficulty}}</b></span><strong>{{result}}</strong><span>Lead <b>{{leadText}}</b></span></div>{{/if}}
+  {{#if threat}}{{#if gunners}}<p class="wb-line">{{gunners}} gunner{{#if (gt gunners 1)}}s fire{{else}} fires{{/if}} first, against Shoot Defence.</p>{{else}}<p class="wb-line">No defensive fire. One retaliatory shot on the way out, against Break Defence.</p>{{/if}}{{/if}}
+  {{#if attack}}{{#if hasTarget}}{{#if success}}<p class="wb-line">Damage <b>{{attack.total}}</b>{{#if attack.grunt}} · +1 against a grunt{{/if}}{{#if attack.soft}} · −1 from a grunt, at least 1{{/if}}{{#if attack.ap}} · AP {{attack.ap}}{{/if}}{{#if attack.called}} · called shot {{#if (gte lead 3)}}lands{{else}}misses the spot{{/if}}{{/if}}</p>{{/if}}{{else}}<p class="wb-line">Damage: Lead {{wbSigned attack.damage}}{{#if attack.ap}} · AP {{attack.ap}}{{/if}}</p>{{/if}}{{/if}}
+  {{#each log}}<p class="wb-log">{{t}}{{{h}}}</p>{{/each}}
+  <div class="wb-card-actions">
+    {{#if private}}<button type="button" data-card-action="reveal"><i class="fa-solid fa-eye"></i> Show to players</button>{{/if}}
+    {{#if attack}}{{#if success}}{{#if attack.target}}{{#unless attack.applied}}<button type="button" class="wb-red" data-card-action="damage"><i class="fa-solid fa-burst"></i> Apply damage</button><button type="button" data-card-action="defend"><i class="fa-solid fa-shield"></i> Reserve: +1 Defence</button>{{/unless}}{{/if}}{{#if attack.effect}}{{#unless attack.effectUsed}}<button type="button" data-card-action="effect"><i class="fa-solid fa-fire"></i> {{attack.effectLabel}} (1 Reserve)</button>{{/unless}}{{/if}}{{else}}{{#if attack.stunt}}{{#unless attack.stuntGiven}}<button type="button" data-card-action="stuntbonus"><i class="fa-solid fa-rotate"></i> Stunt worked: +1</button>{{/unless}}{{/if}}{{/if}}{{/if}}
+    {{#unless attack.applied}}{{#if (gt reserveLeft 0)}}<button type="button" data-card-action="reserve"><i class="fa-solid fa-plus"></i> Reserve +1</button>{{/if}}{{/unless}}
+    {{#unless awesome}}<button type="button" data-card-action="awesome"><i class="fa-solid fa-star"></i> Awesome</button>{{/unless}}
+    {{#if canCrit}}<button type="button" class="wb-red" data-card-action="crit"><i class="fa-solid fa-skull"></i> Accept critical failure</button>{{/if}}
+  </div>
+</div>

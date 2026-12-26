@@ -1,0 +1,15 @@
+<div class="wb-roll">
+  <div class="wb-roll-sum"><span class="wb-die">1D6</span><span class="wb-roll-base">{{wbSigned base}}</span></div>
+  <div class="wb-roll-parts">{{#each parts}}<span>{{label}} <b>{{wbSigned value}}</b></span>{{/each}}</div>
+  {{#if note}}<p class="wb-note">{{note}}</p>{{/if}}
+  {{#if showDifficulty}}
+  <label class="wb-row"><span>Difficulty</span><input type="number" name="difficulty" value="{{difficulty}}" placeholder="—" list="wb-diffs"></label>
+  <datalist id="wb-diffs"><option value="2">Routine</option><option value="4">Easy</option><option value="6">Moderate</option><option value="8">Tough</option><option value="10">Very tough</option><option value="12">Near impossible</option><option value="14">Epic</option></datalist>
+  {{/if}}
+  {{#each selects}}<label class="wb-row"><span>{{label}}</span><select name="{{key}}">{{#each choices}}<option value="{{k}}" {{#if (eq k ../value)}}selected{{/if}}>{{l}}</option>{{/each}}</select></label>{{/each}}
+  {{#each options}}<label class="wb-row wb-opt"><span>{{label}}{{#if value}} <b>{{wbSigned value}}</b>{{/if}}</span><input type="checkbox" name="{{key}}" {{#if checked}}checked{{/if}}></label>{{/each}}
+  {{#if knack}}<label class="wb-row"><span>Knack: keep which die?</span><select name="keep"><option value="high">Higher</option><option value="low">Lower</option></select></label>{{/if}}
+  <label class="wb-row"><span>Other modifier</span><input type="number" name="modifier" value="0"></label>
+  {{#if gm}}<label class="wb-row wb-opt"><span>Private: players see only a question mark</span><input type="checkbox" name="private" {{#if secret}}checked{{/if}}></label>{{/if}}
+  {{#if (wbNum reserve)}}<label class="wb-row"><span>Spend Reserve now ({{reserve}} left)</span><input type="number" name="reserve" value="0" min="0" max="3"></label>{{/if}}
+</div>
